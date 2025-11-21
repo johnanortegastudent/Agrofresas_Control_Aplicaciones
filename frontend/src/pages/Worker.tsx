@@ -79,9 +79,60 @@ const Worker: React.FC = () => {
     if (!selectedTask) return;
 
     try {
+      // Obtener geolocalización
+      if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          async (position) => {
+            const { latitude, longitude } = position.coords;
+            
+            try {
+              const updatedTask = await tasksService.startTask(selectedTask.id, {
+                latitude_inicio: latitude,
+                longitude_inicio: longitude,
+              });
+
+              // Crear parte de trabajo de inicio
+              await workReportsService.createTextReport({
+                tarea_id: selectedTask.id,
+                contenido: `Tarea iniciada - Ubicación: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}`,
+                tipo_evento: EventType.INICIO,
+              });
+
+              setSelectedTask(updatedTask);
+              await loadTasks();
+              await loadReports(selectedTask.id);
+              toast.success('Tarea iniciada con ubicación GPS');
+            } catch (error: any) {
+              toast.error('Error al iniciar tarea');
+            }
+          },
+          (error) => {
+            console.error('Error de geolocalización:', error);
+            toast.error('No se pudo obtener la ubicación. Iniciando sin GPS...');
+            // Iniciar sin GPS
+            startTaskWithoutGPS();
+          },
+          {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 0,
+          }
+        );
+      } else {
+        toast.error('Geolocalización no disponible');
+        startTaskWithoutGPS();
+      }
+    } catch (error: any) {
+      toast.error('Error al iniciar tarea');
+    }
+  };
+
+  const startTaskWithoutGPS = async () => {
+    if (!selectedTask) return;
+    
+    try {
       const updatedTask = await tasksService.startTask(selectedTask.id);
 
-      // Crear parte de trabajo de inicio
       await workReportsService.createTextReport({
         tarea_id: selectedTask.id,
         contenido: 'Tarea iniciada',
@@ -101,9 +152,60 @@ const Worker: React.FC = () => {
     if (!selectedTask) return;
 
     try {
+      // Obtener geolocalización
+      if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          async (position) => {
+            const { latitude, longitude } = position.coords;
+            
+            try {
+              const updatedTask = await tasksService.completeTask(selectedTask.id, {
+                latitude_fin: latitude,
+                longitude_fin: longitude,
+              });
+
+              // Crear parte de trabajo de fin
+              await workReportsService.createTextReport({
+                tarea_id: selectedTask.id,
+                contenido: `Tarea completada - Ubicación: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}`,
+                tipo_evento: EventType.FIN,
+              });
+
+              setSelectedTask(updatedTask);
+              await loadTasks();
+              await loadReports(selectedTask.id);
+              toast.success('Tarea completada con ubicación GPS');
+            } catch (error: any) {
+              toast.error('Error al completar tarea');
+            }
+          },
+          (error) => {
+            console.error('Error de geolocalización:', error);
+            toast.error('No se pudo obtener la ubicación. Completando sin GPS...');
+            // Completar sin GPS
+            completeTaskWithoutGPS();
+          },
+          {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 0,
+          }
+        );
+      } else {
+        toast.error('Geolocalización no disponible');
+        completeTaskWithoutGPS();
+      }
+    } catch (error: any) {
+      toast.error('Error al completar tarea');
+    }
+  };
+
+  const completeTaskWithoutGPS = async () => {
+    if (!selectedTask) return;
+    
+    try {
       const updatedTask = await tasksService.completeTask(selectedTask.id);
 
-      // Crear parte de trabajo de fin
       await workReportsService.createTextReport({
         tarea_id: selectedTask.id,
         contenido: 'Tarea completada',

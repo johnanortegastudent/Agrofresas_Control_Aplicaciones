@@ -263,13 +263,14 @@ export class TasksController {
       }
 
       const { id } = req.params;
+      const { latitude_inicio, longitude_inicio } = req.body;
 
       const result = await pool.query(
         `UPDATE tareas
-         SET estado = $1, fecha_inicio = $2
-         WHERE id = $3 AND asignado_a = $4
+         SET estado = $1, fecha_inicio = $2, latitude_inicio = $3, longitude_inicio = $4
+         WHERE id = $5 AND asignado_a = $6
          RETURNING *`,
-        [TaskStatus.EN_PROGRESO, new Date(), id, req.user.id]
+        [TaskStatus.EN_PROGRESO, new Date(), latitude_inicio, longitude_inicio, id, req.user.id]
       );
 
       if (result.rows.length === 0) {
@@ -308,13 +309,14 @@ export class TasksController {
       }
 
       const { id } = req.params;
+      const { latitude_fin, longitude_fin } = req.body;
 
       const result = await pool.query(
         `UPDATE tareas
-         SET estado = $1, fecha_fin = $2
-         WHERE id = $3 AND asignado_a = $4
+         SET estado = $1, fecha_fin = $2, latitude_fin = $3, longitude_fin = $4
+         WHERE id = $5 AND asignado_a = $6
          RETURNING *`,
-        [TaskStatus.COMPLETADA, new Date(), id, req.user.id]
+        [TaskStatus.COMPLETADA, new Date(), latitude_fin, longitude_fin, id, req.user.id]
       );
 
       if (result.rows.length === 0) {

@@ -1,6 +1,6 @@
 import { Response } from 'express';
 import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken';
+import jwt, { SignOptions } from 'jsonwebtoken';
 import pool from '../config/database';
 import { AuthRequest, UserRole, JWTPayload } from '../types';
 
@@ -57,7 +57,7 @@ export class AuthController {
         rol: user.rol,
       };
 
-      const token = jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+      const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
 
       res.json({
         success: true,

@@ -49,6 +49,10 @@ export interface Task {
   fecha_asignacion?: string;
   fecha_inicio?: string;
   fecha_fin?: string;
+  latitude_inicio?: number;
+  longitude_inicio?: number;
+  latitude_fin?: number;
+  longitude_fin?: number;
   created_at: string;
   updated_at: string;
   trabajador_nombre?: string;

@@ -9,6 +9,7 @@ import path from 'path';
 import authRoutes from './routes/auth.routes';
 import tasksRoutes from './routes/tasks.routes';
 import workReportsRoutes from './routes/workreports.routes';
+import usersRoutes from './routes/users.routes';
 
 // Cargar variables de entorno
 dotenv.config();
@@ -42,6 +43,7 @@ app.get('/health', (req: Request, res: Response) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/tasks', tasksRoutes);
 app.use('/api/work-reports', workReportsRoutes);
+app.use('/api/users', usersRoutes);
 
 // Ruta no encontrada
 app.use('*', (req: Request, res: Response) => {

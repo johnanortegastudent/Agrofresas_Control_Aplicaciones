@@ -26,13 +26,13 @@ export const tasksService = {
     await api.delete(`/api/tasks/${id}`);
   },
 
-  async startTask(id: string): Promise<Task> {
-    const response = await api.post<ApiResponse<{ task: Task }>>(`/api/tasks/${id}/start`);
+  async startTask(id: string, location?: { latitude_inicio: number; longitude_inicio: number }): Promise<Task> {
+    const response = await api.post<ApiResponse<{ task: Task }>>(`/api/tasks/${id}/start`, location);
     return response.data.data!.task;
   },
 
-  async completeTask(id: string): Promise<Task> {
-    const response = await api.post<ApiResponse<{ task: Task }>>(`/api/tasks/${id}/complete`);
+  async completeTask(id: string, location?: { latitude_fin: number; longitude_fin: number }): Promise<Task> {
+    const response = await api.post<ApiResponse<{ task: Task }>>(`/api/tasks/${id}/complete`, location);
     return response.data.data!.task;
   },
 };

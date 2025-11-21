@@ -4,6 +4,9 @@ import { Toaster } from 'react-hot-toast';
 import { useAuthStore } from './store/authStore';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import CreateTask from './pages/CreateTask';
+import TaskDetail from './pages/TaskDetail';
+import UsersManagement from './pages/UsersManagement';
 import Worker from './pages/Worker';
 import { UserRole } from './types';
 
@@ -82,6 +85,33 @@ const App: React.FC = () => {
           element={
             <ProtectedRoute allowedRoles={[UserRole.GESTOR]}>
               <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/dashboard/tasks/new"
+          element={
+            <ProtectedRoute allowedRoles={[UserRole.GESTOR]}>
+              <CreateTask />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/dashboard/tasks/:id"
+          element={
+            <ProtectedRoute allowedRoles={[UserRole.GESTOR]}>
+              <TaskDetail />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/dashboard/users"
+          element={
+            <ProtectedRoute allowedRoles={[UserRole.GESTOR]}>
+              <UsersManagement />
             </ProtectedRoute>
           }
         />

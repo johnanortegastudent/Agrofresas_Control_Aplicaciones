@@ -13,6 +13,7 @@ import {
   Clock,
   AlertCircle,
   XCircle,
+  Users,
 } from 'lucide-react';
 
 const Dashboard: React.FC = () => {
@@ -128,13 +129,22 @@ const Dashboard: React.FC = () => {
               <h1 className="text-2xl font-bold text-gray-900">Dashboard - Gestor</h1>
               <p className="text-sm text-gray-600 mt-1">Bienvenido, {user?.nombre}</p>
             </div>
-            <button
-              onClick={handleLogout}
-              className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition"
-            >
-              <LogOut className="w-4 h-4" />
-              Cerrar Sesión
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => navigate('/dashboard/users')}
+                className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition"
+              >
+                <Users className="w-4 h-4" />
+                Usuarios
+              </button>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition"
+              >
+                <LogOut className="w-4 h-4" />
+                Cerrar Sesión
+              </button>
+            </div>
           </div>
         </div>
       </header>
